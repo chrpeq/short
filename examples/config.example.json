@@ -1,0 +1,5 @@
+{
+  "seat": "linux",
+  "peer": { "seat": "windows", "stateDir": "/media/other-os/short-state" },
+  "localHostnames": ["devbox"]
+}
