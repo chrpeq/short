@@ -1,0 +1,4 @@
+# esbuild (pulled in by tsx) ships its binary as an optional platform package,
+# so its install script is not needed and is not run.
+allowBuilds:
+  esbuild: false
