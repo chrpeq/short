@@ -1,0 +1,29 @@
+[Unit]
+Description=short — shorthand registry core service (loopback only)
+Documentation=file:/opt/short/README.md
+After=network.target
+
+[Service]
+Type=simple
+# Adjust both paths to where the package is installed and to a Node 24+ binary.
+ExecStart=/usr/bin/node /opt/short/dist/core/server.js
+WorkingDirectory=/opt/short
+Environment=NODE_ENV=production
+Environment=SHORT_STATE_DIR=/var/lib/short
+StateDirectory=short
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+# The service binds 127.0.0.1:4780 only (enforced in code) and has no accounts:
+# the loopback boundary is the access boundary.
+#
+# Account: the corpus scan reads the transcript trees of the user the service
+# runs as (~/.claude/projects, ~/.codex/sessions) and the benchmark spawns that
+# user's codex and claude CLIs. Set User= to the account that owns them; with
+# no User= line the service runs as root and reads root's home.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
