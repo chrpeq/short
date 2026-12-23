@@ -1,0 +1,37 @@
+{
+  "name": "short",
+  "version": "1.0.0",
+  "description": "Shorthand registry for AI chat: a loopback core service, CLI and MCP server that resolve chat abbreviations, guard their assignment and benchmark how models read them",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/chrpeq/short" },
+  "homepage": "https://rpeq.com.au/ai-system/short",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "bin": {
+    "short": "dist/cli/main.js",
+    "short-mcp": "dist/mcp/main.js"
+  },
+  "scripts": {
+    "build": "node script/build.js",
+    "dev": "tsx src/core/server.ts",
+    "seed": "node dist/core/seed.js",
+    "serve": "node dist/core/server.js",
+    "test": "pnpm build && node script/test.js",
+    "eval": "pnpm build && node dist/eval/benchmark-replay.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "csv-parse": "^7.0.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

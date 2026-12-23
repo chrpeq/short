@@ -1,0 +1,2 @@
+# The Windows launchers must keep CRLF line endings: cmd.exe mis-parses LF-only batch files.
+bin/*.cmd text eol=crlf
