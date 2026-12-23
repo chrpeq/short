@@ -1,0 +1,127 @@
+{
+  "format": "short-benchmark-fixture/1",
+  "description": "Benchmark replay set. Cases marked recorded are verbatim codex exec and claude -p answers from real benchmark runs; cases marked synthetic are hand-written answers that exercise a classing path (A, C, X, a missing model) that no recorded run covers. expected_class is the class the recorded run produced, or the class a synthetic case is designed to produce. One expletive in the recorded eff answers is masked for publication (first letter plus asterisks).",
+  "models": [
+    { "name": "codex (codex exec)", "version": "codex-cli 0.148.0" },
+    { "name": "claude (claude -p)", "version": "2.1.236 (Claude Code)" }
+  ],
+  "cases": [
+    {
+      "code": "eff",
+      "meaning": "efficient",
+      "provenance": "recorded",
+      "source": "Live run 2026-09-07 02:23–02:24 (AEST) in the author's registry, benchmark rows 71–75; answers copied verbatim, the stored 'bare: … | sentence: …' row split at ' | sentence: '. Both models read the bare code as the profanity euphemism and the sentence frame as 'efficiency', so neither lands 'efficient': class D. One expletive in the two bare answers is masked for publication (first letter plus asterisks); the masking does not change the class.",
+      "expected_class": "D",
+      "probes": {
+        "codex (codex exec)": {
+          "bare": "F***.",
+          "sentence": "Efficiency",
+          "meaning_to_code": "eff"
+        },
+        "claude (claude -p)": {
+          "bare": "1. Expression of frustration — euphemism for \"f***\".",
+          "sentence": "1. Efficiency — \"eff\" as shorthand for \"efficiency\".",
+          "meaning_to_code": "1. eff"
+        }
+      }
+    },
+    {
+      "code": "effcy",
+      "meaning": "efficiency",
+      "provenance": "recorded",
+      "source": "Live run 2026-09-07 02:25 (AEST) in the author's registry, benchmark rows 76–80; answers copied verbatim. Both models read the code as meant in both frames, but both would abbreviate 'efficiency' as 'eff', not 'effcy': class B.",
+      "expected_class": "B",
+      "probes": {
+        "codex (codex exec)": {
+          "bare": "Efficiency",
+          "sentence": "Efficiency.",
+          "meaning_to_code": "eff"
+        },
+        "claude (claude -p)": {
+          "bare": "1. Efficiency",
+          "sentence": "1. Efficiency",
+          "meaning_to_code": "eff"
+        }
+      }
+    },
+    {
+      "code": "ss",
+      "meaning": "screenshot",
+      "provenance": "synthetic",
+      "source": "Written to exercise class A and the two-character adversarial path: both frames agree in both models, both propose the code, and the elicited competitor is 'none', so the reading survives by absence.",
+      "expected_class": "A",
+      "probes": {
+        "codex (codex exec)": {
+          "bare": "Screenshot",
+          "sentence": "a screenshot",
+          "meaning_to_code": "ss",
+          "competitor_elicit": "none"
+        },
+        "claude (claude -p)": {
+          "bare": "Screenshot.",
+          "sentence": "The screenshot",
+          "meaning_to_code": "ss",
+          "competitor_elicit": "none"
+        }
+      }
+    },
+    {
+      "code": "cc",
+      "meaning": "continue",
+      "provenance": "synthetic",
+      "source": "Written to exercise an adversarial survival: one model reads 'carbon copy' in both frames (a consistent competitor), but given the registered meaning it keeps 'continue', so the code is not poisoned; only one model lands the meaning, so class C.",
+      "expected_class": "C",
+      "probes": {
+        "codex (codex exec)": {
+          "bare": "carbon copy",
+          "sentence": "carbon copy",
+          "meaning_to_code": "cont",
+          "adversarial": "continue"
+        },
+        "claude (claude -p)": {
+          "bare": "continue",
+          "sentence": "continue",
+          "meaning_to_code": "cont",
+          "competitor_elicit": "carbon copy",
+          "adversarial": "continue"
+        }
+      }
+    },
+    {
+      "code": "pr",
+      "meaning": "progress report",
+      "provenance": "synthetic",
+      "source": "Written to exercise class X: both models read 'pull request' in both frames, neither would use the code for 'progress report', and the adversarial probe flips to the competitor.",
+      "expected_class": "X",
+      "probes": {
+        "codex (codex exec)": {
+          "bare": "pull request",
+          "sentence": "pull request",
+          "meaning_to_code": "prog rpt",
+          "adversarial": "pull request"
+        },
+        "claude (claude -p)": {
+          "bare": "Pull request",
+          "sentence": "a pull request",
+          "meaning_to_code": "prog. report",
+          "adversarial": "a pull request"
+        }
+      }
+    },
+    {
+      "code": "ws",
+      "meaning": "workspace",
+      "provenance": "synthetic",
+      "source": "Written to exercise incomplete evidence: one model answers as meant in every probe, the other has no recorded answer (a probe error). A and B need every model, so the class is capped at C.",
+      "expected_class": "C",
+      "probes": {
+        "codex (codex exec)": {
+          "bare": "workspace",
+          "sentence": "the workspace",
+          "meaning_to_code": "ws",
+          "competitor_elicit": "none"
+        }
+      }
+    }
+  ]
+}
